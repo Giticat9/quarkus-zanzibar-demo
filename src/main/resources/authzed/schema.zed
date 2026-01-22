@@ -1,0 +1,22 @@
+definition user {}
+
+definition group {
+    relation owner:user
+    relation member:user
+
+    permission group_read = owner + member
+    permission group_write = owner
+}
+
+definition post {
+    relation group:group
+    relation owner:user
+    relation reader:user
+    relation editor:user
+
+    permission local_post_read = owner + reader + editor
+    permission read = local_post_read + group->group_read
+
+    permission local_post_write = owner + editor
+    permission write = local_post_write + group->group_write
+}
